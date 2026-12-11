@@ -1,0 +1,61 @@
+{
+  "name": "temperature-fan",
+  "rule": "Temp.cold then Fan.fast",
+  "rules": [
+    "Temp.cold then Fan.fast",
+    "Load.high then Fan.fast"
+  ],
+  "variables": [
+    {
+      "name": "Temp",
+      "antecedent": true,
+      "domD": true,
+      "dMin": 0,
+      "dMax": 100,
+      "terms": [
+        {
+          "name": "cold",
+          "type": "Z",
+          "points": [
+            { "x": 0, "y": 1 },
+            { "x": 20, "y": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Load",
+      "antecedent": true,
+      "domD": true,
+      "dMin": 0,
+      "dMax": 100,
+      "terms": [
+        {
+          "name": "high",
+          "type": "S",
+          "points": [
+            { "x": 60, "y": 0 },
+            { "x": 100, "y": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fan",
+      "antecedent": false,
+      "domD": true,
+      "dMin": 0,
+      "dMax": 100,
+      "terms": [
+        {
+          "name": "fast",
+          "type": "S",
+          "points": [
+            { "x": 40, "y": 0 },
+            { "x": 90, "y": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}
